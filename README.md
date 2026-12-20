@@ -1,66 +1,50 @@
-# Akıllı Gelir Gider Yöneticisi
+# Gelir Gider (Income and Expenses)
 
-<img src=".github/kapak.png" alt="Gelir Gider: çevrimdışı çalışan, her kaydı telefonda tutan gelir gider takip uygulaması." width="100%">
+<p align="center">
+  <img src=".github/kapak.png" alt="The app on a phone with invented numbers: spending split into fixed, instalment and variable" width="100%">
+</p>
 
-Türkçe, tek dosyalık gelir–gider takip PWA'sı. Kurulum gerektirmez, telefona
-ana ekrana eklenebilir ve **internetsiz çalışır**.
+<p align="center"><b>A budget app that works offline and keeps every record on your phone.</b></p>
 
-## Özellikler
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-PolyForm%20Noncommercial-0b2545" alt="license: PolyForm Noncommercial"></a>
+  <a href="sw.js"><img src="https://img.shields.io/badge/works-offline-2e7d32" alt="works: offline"></a>
+  <a href="index.html"><img src="https://img.shields.io/badge/app-one%20HTML%20file-0b2545" alt="app: one HTML file"></a>
+</p>
 
-- **Gider / gelir / birikim ekleme** — 16 gider kategorisi, gelir kaynağı (serbest ad), birikim & yatırım hareketi (gelir/gider sayılmaz)
-- **Ana sayfada Giderler / Gelirler sekmeleri** — kaleme ve kaynağa göre toplam, dokununca o başlığın işlemleri (düzenlenebilir)
-- **Birikim sekmesi** — bu ay birikime eklenen / çekilen ve net, gelirden artanla kıyas, birikim hesabı (bir kez girilen bakiye + sonraki hareketler), son 6 ayın sıfırdan yukarı/aşağı çubukları, ayın hareketleri
-- **Aktarım kapsamı** — ekstre dosyası her hesabın tarih aralığını taşır; o aralıkta dosyada artık olmayan (ekstreden gelmiş, elle düzenlenmemiş) kayıtlar kaldırılır
-- **Sabit aylık gelirler** — kira, maaş, burs gibi her ay beklenen gelir; aynı kaynaktan gerçek ödeme gelince onun yerine geçer (çift sayılmaz), geçmişte gelmeyen sayılmaz; Ekle → Gelir'de "Bir kez / Her ay" seçimi, Gelirler sekmesinde sabit / tek seferlik dağılımı
-- **Gelir kaynakları ve gider kalemleri yönetimi** — Ayarlar'dan ekle, adını değiştir, sil (kayıtlar seçilen yere taşınır; eşleme sayesinde sonraki aktarım eski adı geri getirmez)
-- **Banka ekstresinden aktarma** — dış ekstre motorunun ürettiği `gelirgider-aktarim` JSON'u birleştirerek ekler; `extId` ile tekrarları atlar, son aktarım geri alınabilir
-- **Aylar arası** — Denge sayfasında son 6 dönem: gelir–gider, gider dağılımı, birikim/yatırım akışı (kütüphanesiz SVG, internetsiz çalışır)
-- **Taksitlendirme** — 2–24 ay; taksit her ay otomatik olarak o ayın giderine eklenir
-- **Sabit aylık giderler** — kira, fatura, aidat gibi düzenli ödemeler
-- **Hesap dönemi** — ayın kaçında başlayacağını kendin seçersin (1'i, 15'i…)
-- **Ana sayfa** — aylık gider dağılımı (sabit / taksit / değişken) + kalem kalem listeler
-- **Denge** — gelir − gider = net durum, gider kırılımı
-- **Ajanda** — günlük / haftalık / aylık geçmiş, arama, düzenleme, silme
-- **Desen kilidi** — opsiyonel 3×3 desen, SHA-256 + salt ile saklanır
-- **Yedekleme** — JSON olarak dışa/içe aktarma
+<p align="center">
+  <a href="https://gelir-gider-iota.vercel.app">Open the app</a> · <a href="#what-it-does">What it does</a> · <a href="#where-your-data-lives">Where your data lives</a> · <a href="#run-it-yourself">Run it yourself</a> · <a href="README.tr.md">Türkçe</a>
+</p>
 
-## Veri nerede duruyor?
 
-Tamamen **cihazında**. Bulut yok, sunucuya hiçbir şey gönderilmez.
+**[Open the app](https://gelir-gider-iota.vercel.app)** and add it to your home screen. There is no account to create. The interface is in Turkish.
 
-- Birincil: **IndexedDB** (`gelirgider` veritabanı)
-- Ayna: `localStorage`
-- Her yazımda `rev` sürüm numarası artar; açılışta iki depodan **güncel olan** seçilir
+## What it does
 
-> **Önemli:** Veri tarayıcıya ve adrese (origin) bağlıdır. Tarayıcı verilerini
-> temizlersen ya da telefon değiştirirsen veri gider. Ayarlar → **Yedek Al** ile
-> düzenli JSON yedeği al.
->
-> Desen kilidi yedeğe **dahil edilmez** — cihaza özeldir, geri yükleme onu değiştirmez.
+- Shows this month's spending as fixed costs, instalments and everything else.
+- Splits a purchase into 2 to 24 instalments and adds each one to the right month. Paying in instalments is common in Turkey, and many budget apps skip it.
+- Expects your regular income, and replaces the estimate when the real payment arrives.
+- Keeps savings apart, so moving money aside does not look like spending.
+- Starts your month on the day you choose, such as payday.
+- Compares the last six months.
+- Imports bank statements prepared with [Aylık Finans](https://github.com/FlyerFukas/aylik-finans).
 
-## Dosyalar
+## Where your data lives
 
-| Dosya | Görev |
-|---|---|
-| `index.html` | Tüm uygulama (HTML + CSS + JS) |
-| `sw.js` | Service worker — çevrimdışı önbellek |
-| `manifest.json` | PWA tanımı (ad, ikonlar, tema) |
-| `icons/` | Uygulama ikonları |
-| `vercel.json` | Önbellek başlıkları (`sw.js` bayatlamasın diye) |
+In your browser, on your device. The app has no server for your records and no tracking.
 
-## Yerel çalıştırma
+That also means nobody can recover them for you. If you clear your browser data or change phones, they are gone, so use **Yedek Al** (back up) in the settings now and then. The optional pattern lock keeps curious people out of the screen; it does not encrypt the data.
 
-`file://` ile açmak yeterli **değildir** — service worker ve PWA kurulumu
-güvenli bağlam ister. Yerelde:
+## Run it yourself
 
 ```bash
-python -m http.server 8099
+git clone https://github.com/FlyerFukas/gelir-gider.git
+cd gelir-gider
+python -m http.server 8099     # open http://localhost:8099
 ```
 
-Sonra `http://localhost:8099` adresini aç.
+Everything is in `index.html`, with no build step. When you change it, raise the `CACHE` version in `sw.js`, or phones will keep showing the old copy.
 
-## Sürüm güncelleme
+## Licence
 
-`index.html`, `sw.js` veya ikonlar değiştiğinde `sw.js` içindeki
-`CACHE` sürümünü artır (`gelirgider-v4` → `v5`), yoksa cihazlarda eski
-önbellek yeni sürümü gölgeler.
+Source-available. Free for personal use, study and research under [PolyForm Noncommercial 1.0.0](LICENSE).
