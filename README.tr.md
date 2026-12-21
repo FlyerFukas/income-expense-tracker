@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-<img src=".github/kapak.png" alt="Gelir Gider: çevrimdışı çalışan, her kaydı telefonda tutan gelir gider takip uygulaması." width="100%">
+<img src=".github/kapak.gif" alt="19.500 liralık bir aylık harcama sabit giderlere, taksitlere ve kalanlara ayrılıyor" width="100%">
 
 Türkçe, tek dosyalık gelir gider takip PWA'sı. Kurulum gerektirmez, telefona
 ana ekrana eklenebilir ve **internetsiz çalışır**.

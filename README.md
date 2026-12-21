@@ -1,7 +1,7 @@
 # Gelir Gider (Income and Expenses)
 
 <p align="center">
-  <img src=".github/kapak.png" alt="The app on a phone with invented numbers: spending split into fixed, instalment and variable" width="100%">
+  <img src=".github/kapak.gif" alt="A month of spending, 19,500 lira, split into fixed costs, instalments and everything else" width="100%">
 </p>
 
 <p align="center"><b>A budget app that works offline and keeps every record on your phone.</b></p>
