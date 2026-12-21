@@ -1,4 +1,4 @@
-# Gelir Gider (Income and Expenses)
+# Income and Expense Tracker
 
 <p align="center">
   <img src=".github/kapak.gif" alt="A month of spending, 19,500 lira, split into fixed costs, instalments and everything else" width="100%">
@@ -27,7 +27,7 @@
 - Keeps savings apart, so moving money aside does not look like spending.
 - Starts your month on the day you choose, such as payday.
 - Compares the last six months.
-- Imports bank statements prepared with [Aylık Finans](https://github.com/FlyerFukas/aylik-finans).
+- Imports bank statements prepared with [Aylık Finans](https://github.com/FlyerFukas/monthly-finance).
 
 ## Where your data lives
 
@@ -38,8 +38,8 @@ That also means nobody can recover them for you. If you clear your browser data 
 ## Run it yourself
 
 ```bash
-git clone https://github.com/FlyerFukas/gelir-gider.git
-cd gelir-gider
+git clone https://github.com/FlyerFukas/income-expense-tracker.git
+cd income-expense-tracker
 python -m http.server 8099     # open http://localhost:8099
 ```
 
